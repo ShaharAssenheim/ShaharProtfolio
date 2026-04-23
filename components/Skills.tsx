@@ -29,7 +29,7 @@ export default function Skills() {
   const { ref, isInView } = useSection();
 
   return (
-    <section id="skills" className="py-28 px-6" ref={ref}>
+    <section id="skills" className="py-16 md:py-28 px-6" ref={ref}>
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           label="03 / Skills"

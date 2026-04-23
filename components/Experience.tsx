@@ -88,14 +88,14 @@ export default function Experience() {
   const items = activeTab === "experience" ? experiences : educationHistory;
 
   return (
-    <section id="experience" className="py-28 px-6 bg-[var(--bg-subtle)]" ref={ref}>
+    <section id="experience" className="py-16 md:py-28 px-6 bg-[var(--bg-subtle)]" ref={ref}>
       <div className="max-w-4xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <SectionHeader label="02 / Resume" title="My Journey" />
           <motion.a
             href="/Shahar_Assenheim_CV.pdf"
             download
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-indigo-500/50 text-indigo-400 hover:bg-indigo-500 hover:text-white hover:border-indigo-500 text-sm font-semibold transition-all mb-12 shrink-0 self-start"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-indigo-500/50 text-indigo-400 hover:bg-indigo-500 hover:text-white hover:border-indigo-500 text-sm font-semibold transition-all shrink-0 self-start sm:mb-12"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

@@ -36,7 +36,7 @@ export default function Contact() {
   const { ref, isInView } = useSection();
 
   return (
-    <section id="contact" className="py-28 px-6" ref={ref}>
+    <section id="contact" className="py-16 md:py-28 px-6" ref={ref}>
       <div className="max-w-4xl mx-auto text-center">
         <SectionHeader
           label="05 / Contact"

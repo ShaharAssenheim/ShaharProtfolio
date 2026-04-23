@@ -5,6 +5,7 @@ import { motion, useInView } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import Image from "next/image";
 import { personal, stats } from "@/lib/data";
+import { fadeUp, stagger } from "@/lib/animations";
 import { useCountUp } from "@/hooks/useCountUp";
 
 const roles = [
@@ -23,7 +24,7 @@ function StatItem({ value, label, delay }: { value: number; label: string; delay
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.5 }}
-      className="flex flex-col"
+      className="flex flex-col items-center md:items-start"
     >
       <span className="font-[family-name:var(--font-syne)] text-3xl font-bold gradient-text leading-none">
         {count}+
@@ -32,15 +33,6 @@ function StatItem({ value, label, delay }: { value: number; label: string; delay
     </motion.div>
   );
 }
-
-const stagger = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
-};
-const fadeUp = {
-  hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" as const } },
-};
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -51,7 +43,6 @@ export default function Hero() {
   const rightRef = useRef(null);
   const rightInView = useInView(rightRef, { once: true });
 
-  // Typewriter
   useEffect(() => {
     if (isPaused) return;
     const current = roles[roleIndex];
@@ -78,7 +69,6 @@ export default function Hero() {
     return () => clearTimeout(timeout);
   }, [displayText, isDeleting, roleIndex, isPaused]);
 
-
   return (
     <section
       id="home"
@@ -96,32 +86,31 @@ export default function Hero() {
           animate={{ x: [0, -35, 0], y: [0, 40, 0] }}
           transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
         />
-        <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-pink-500/4 blur-3xl dark:bg-pink-500/6"
-          animate={{ scale: [1, 1.15, 1] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto w-full grid md:grid-cols-[420px_1fr] gap-8 lg:gap-14 items-center">
+      <div className="relative z-10 max-w-6xl mx-auto w-full flex flex-col items-center gap-10 md:grid md:grid-cols-[420px_1fr] md:items-center md:gap-8 lg:gap-14">
 
         {/* ── Profile photo ── */}
         <motion.div
-          className="relative mx-auto flex items-center justify-center"
+          className="relative flex items-center justify-center
+            w-[220px] h-[220px]
+            sm:w-[270px] sm:h-[270px]
+            md:w-[372px] md:h-[372px]"
           initial={{ opacity: 0, scale: 0.88 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          {/* Soft glow behind the circle */}
-          <div className="absolute w-96 h-96 rounded-full bg-indigo-500/20 blur-3xl" />
+          {/* Glow — scales with wrapper */}
+          <div className="absolute inset-0 rounded-full bg-indigo-500/20 blur-3xl scale-110" />
 
-          {/* Spinning gradient ring */}
+          {/* Spinning gradient ring — inset slightly outside wrapper */}
           <motion.div
-            className="absolute w-[390px] h-[390px] rounded-full"
+            className="absolute rounded-full"
             style={{
+              inset: "-3px",
               background: "conic-gradient(from 0deg, #6366f1, #a855f7, #ec4899, #6366f1)",
-              padding: "2.5px",
               borderRadius: "9999px",
+              padding: "2.5px",
             }}
             animate={{ rotate: 360 }}
             transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
@@ -129,8 +118,8 @@ export default function Hero() {
             <div className="w-full h-full rounded-full bg-[var(--bg)]" />
           </motion.div>
 
-          {/* Photo circle */}
-          <div className="relative w-[372px] h-[372px] rounded-full overflow-hidden">
+          {/* Photo — fills wrapper exactly */}
+          <div className="relative w-full h-full rounded-full overflow-hidden">
             <Image
               src="/profile.png"
               alt="Shahar Assenheim"
@@ -138,15 +127,14 @@ export default function Hero() {
               className="object-cover object-top"
               priority
             />
-            {/* Fade bottom edge into page background */}
-            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--bg)] to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[var(--bg)] to-transparent" />
           </div>
         </motion.div>
 
-        {/* ── Right: bio content ── */}
+        {/* ── Content ── */}
         <motion.div
           ref={rightRef}
-          className="space-y-6"
+          className="space-y-6 text-center md:text-left w-full"
           variants={stagger}
           initial="hidden"
           animate={rightInView ? "show" : "hidden"}
@@ -155,13 +143,13 @@ export default function Hero() {
           <div>
             <motion.h1
               variants={fadeUp}
-              className="font-[family-name:var(--font-syne)] text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-3"
+              className="font-[family-name:var(--font-syne)] text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-3"
             >
               Hi, I&apos;m{" "}
               <span className="gradient-text">{personal.name}</span>
             </motion.h1>
 
-            <motion.div variants={fadeUp} className="flex items-center py-1 overflow-visible">
+            <motion.div variants={fadeUp} className="flex items-center justify-center md:justify-start py-1">
               <span className="font-[family-name:var(--font-syne)] text-lg md:text-xl font-semibold text-[var(--text-muted)]">
                 {displayText}
                 <motion.span
@@ -176,7 +164,7 @@ export default function Hero() {
           {/* Bio */}
           <motion.p
             variants={fadeUp}
-            className="text-[var(--text-muted)] text-base md:text-lg leading-relaxed max-w-lg"
+            className="text-[var(--text-muted)] text-base md:text-lg leading-relaxed max-w-lg mx-auto md:mx-0"
           >
             {personal.bio}
           </motion.p>
@@ -184,15 +172,18 @@ export default function Hero() {
           {/* Stats */}
           <motion.div
             variants={fadeUp}
-            className="flex gap-8 pt-1"
+            className="flex gap-8 justify-center md:justify-start pt-1"
           >
             {stats.map((s, i) => (
               <StatItem key={s.label} value={s.value} label={s.label} delay={0.6 + i * 0.1} />
             ))}
           </motion.div>
 
-          {/* CTA buttons */}
-          <motion.div variants={fadeUp} className="flex flex-wrap gap-3 pt-1">
+          {/* CTAs */}
+          <motion.div
+            variants={fadeUp}
+            className="flex flex-wrap gap-3 justify-center md:justify-start pt-1"
+          >
             <motion.a
               href="#experience"
               className="px-6 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-all shadow-lg shadow-indigo-500/25"
@@ -211,7 +202,6 @@ export default function Hero() {
               Download CV
             </motion.a>
           </motion.div>
-
         </motion.div>
       </div>
 

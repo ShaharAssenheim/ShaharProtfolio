@@ -11,7 +11,7 @@ export default function SectionHeader({ label, title, subtitle, align = "left" }
   const center = align === "center";
 
   return (
-    <div className={`mb-12 ${center ? "text-center" : ""}`}>
+    <div className={`mb-8 md:mb-12 ${center ? "text-center" : ""}`}>
       <motion.p
         className="font-mono text-indigo-400 text-sm tracking-[0.2em] uppercase mb-3"
         initial={{ opacity: 0, y: 20 }}

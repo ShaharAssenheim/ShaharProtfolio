@@ -76,7 +76,7 @@ export default function Projects() {
   const { ref, isInView } = useSection();
 
   return (
-    <section id="projects" className="py-28 px-6 bg-[var(--bg-subtle)]" ref={ref}>
+    <section id="projects" className="py-16 md:py-28 px-6 bg-[var(--bg-subtle)]" ref={ref}>
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           label="04 / Projects"
