@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:shahar-assenheim-protfolio.onrender.com)",
+      "WebFetch(domain:portfolio.lewishadden.com)",
+      "WebFetch(domain:seera.framer.website)",
+      "WebFetch(domain:shahar-assenheim.onrender.com)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --app --no-src-dir --import-alias=\"@/*\" --no-git --yes)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --app --no-src-dir --import-alias=\"@/*\" --no-git --yes --name=\"portfolio\")",
+      "Read(//c/shahar/**)",
+      "Bash(npx create-next-app@latest portfolio-tmp --typescript --tailwind --app --no-src-dir --import-alias=\"@/*\" --no-git --yes)",
+      "Bash(cp -r c:/shahar/portfolio-tmp/. c:/shahar/Protfolio/)",
+      "Bash(rm -rf c:/shahar/portfolio-tmp)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "WebFetch(domain:aakashrajbanshi.com.np)",
+      "Bash(grep -r \"About\" \"c:/shahar/Protfolio\" --include=\"*.tsx\" --include=\"*.ts\" ! -path \"*/node_modules/*\" ! -path \"*/.next/*\")"
+    ]
+  }
+}
