@@ -21,9 +21,6 @@ export default function Footer() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
         >
-          Built with{" "}
-          <span className="text-indigo-400 font-medium">Next.js</span> &amp;{" "}
-          <span>☕</span> by{" "}
           <span className="text-[var(--text)] font-medium">
             Shahar Assenheim
           </span>{" "}

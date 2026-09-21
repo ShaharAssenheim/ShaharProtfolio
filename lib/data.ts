@@ -36,6 +36,9 @@ export const skills = [
 export interface Experience {
   company: string;
   role: string;
+  subtitle?: string;
+  logo?: string;
+  logoAlt?: string;
   period: string;
   type: "work" | "education" | "military";
   location?: string;
@@ -45,9 +48,34 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    company: "Rigaku Semiconductor",
+    role: "Software Engineer",
+    subtitle: "Semiconductor Inspection & Metrology Systems",
+    logo: "/rigaku.png",
+    logoAlt: "Rigaku logo",
+    period: "2024 – Present",
+    type: "work",
+    location: "Israel",
+    bullets: [
+      "Develop and maintain advanced software for semiconductor inspection and metrology systems, working on complex multidisciplinary systems integrating software, machine vision, motion control, and hardware.",
+      "Design and develop desktop applications using C#, .NET, WPF, MVVM, and Syncfusion, with a focus on scalable architecture, usability, performance, and maintainability.",
+      "Develop and optimize machine vision and image-processing algorithms using HALCON and OpenCV, including template matching, feature recognition, image preprocessing, object detection, and scoring algorithms.",
+      "Design and implement automated wafer inspection and mapping workflows, including recognition algorithms, configurable inspection parameters, recipe management, and detection validation.",
+      "Integrate software with ACS motion controllers, implementing motion sequences, controller communication, data tables, synchronization, and real-time machine operations.",
+      "Develop software interfaces with machine hardware, sensors, PLC/I/O systems, and safety mechanisms, handling machine states, alarms, recovery flows, and equipment-level automation.",
+      "Investigate and resolve complex issues involving multithreading, performance, hardware communication, image-processing pipelines, and machine behavior.",
+      "Improve existing algorithms and system performance through experimentation, validation on production machines, and analysis of inspection results.",
+      "Participate throughout the full software development lifecycle, from requirements and technical design through implementation, debugging, integration, testing, release, and production support.",
+      "Collaborate closely with software, algorithms, hardware, application, and system engineers in a multidisciplinary R&D environment.",
+    ],
+    tech: ["C#", ".NET", "WPF", "MVVM", "Syncfusion", "HALCON", "OpenCV", "ACS Motion Control", "PLC/I/O"],
+  },
+  {
     company: "Rafael Advanced Defense Systems",
-    role: "Software Developer",
-    period: "2022 – Present",
+    role: "Software Engineer",
+    logo: "/rafael.jpeg",
+    logoAlt: "Rafael Advanced Defense Systems logo",
+    period: "2022 – 2024",
     type: "work",
     location: "Israel",
     bullets: [
@@ -59,7 +87,9 @@ export const experiences: Experience[] = [
   },
   {
     company: "Flex",
-    role: "Software Developer",
+    role: "Software Engineer",
+    logo: "/flex.png",
+    logoAlt: "Flex logo",
     period: "2019 – 2022",
     type: "work",
     location: "Israel",

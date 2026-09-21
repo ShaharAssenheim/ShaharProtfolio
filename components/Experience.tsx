@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Briefcase, GraduationCap, ChevronRight, Download } from "lucide-react";
+import Image from "next/image";
 import { experiences, educationHistory, type Experience } from "@/lib/data";
 import { slideInLeft } from "@/lib/animations";
 import { useSection } from "@/hooks/useSection";
@@ -47,15 +48,30 @@ function TimelineCard({ item, index, isInView }: { item: Experience; index: numb
 
       <div className="group rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-6 hover:border-indigo-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/5">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-          <div className="flex items-center gap-3">
-            <div className={`p-2 rounded-lg border ${badge}`}>
-              <Icon size={16} />
-            </div>
+          <div className="flex items-start gap-3">
+            {item.logo ? (
+              <div className="relative flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm shadow-black/10">
+                <Image
+                  src={item.logo}
+                  alt={item.logoAlt ?? `${item.company} logo`}
+                  fill
+                  sizes="64px"
+                  className="object-contain p-1.5"
+                />
+              </div>
+            ) : (
+              <div className={`p-2 rounded-lg border ${badge}`}>
+                <Icon size={16} />
+              </div>
+            )}
             <div>
               <h3 className="font-[family-name:var(--font-syne)] font-bold text-[var(--text)] text-base leading-normal">
                 {item.role}
               </h3>
-              <p className="text-indigo-400 font-medium text-sm">{item.company}</p>
+              <p className="mt-0.5 text-indigo-400 font-medium text-sm leading-snug">{item.company}</p>
+              {item.subtitle && (
+                <p className="mt-0.5 text-xs italic text-[var(--text-muted)]">{item.subtitle}</p>
+              )}
             </div>
           </div>
           <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--bg-subtle)] text-[var(--text-muted)] border border-[var(--border)] shrink-0">
