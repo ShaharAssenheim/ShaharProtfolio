@@ -73,7 +73,7 @@ export const experiences: Experience[] = [
   {
     company: "Rafael Advanced Defense Systems",
     role: "Software Engineer",
-    logo: "/rafael.jpeg",
+    logo: "/rafael.png",
     logoAlt: "Rafael Advanced Defense Systems logo",
     period: "2022 – 2024",
     type: "work",
